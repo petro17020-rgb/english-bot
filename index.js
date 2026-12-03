@@ -6,7 +6,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ДОДАНО .trim() ЩОБ ПРИБРАТИ ВИПАДКОВІ ПРОБІЛИ
 const BOT_TOKEN = (process.env.BOT_TOKEN || '').trim();
 const PORT = process.env.PORT || 3000;
 
@@ -31,8 +30,8 @@ app.post('/api/create-invoice', (req, res) => {
             path: `/bot${BOT_TOKEN}/createInvoiceLink`,
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
-                'Content-Length': data.length
+                'Content-Type': 'application/json'
+                // Я ПРИБРАВ ЗВІДСИ 'Content-Length', ЩОБ ВІН РАХУВАВСЯ АВТОМАТИЧНО
             }
         };
 
