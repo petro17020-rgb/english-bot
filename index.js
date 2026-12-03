@@ -19,8 +19,9 @@ app.post('/api/create-invoice', (req, res) => {
             title: title,
             description: `Доступ до English Space на ${plan === 'week' ? '7' : '30'} днів`,
             payload: `pay_${plan}_${Date.now()}`,
+            provider_token: '', 
             currency: 'XTR',
-            prices: [{ label: title, amount: amount }]
+            prices: [{ label: 'XTR', amount: amount }] // ВИПРАВЛЕНО ТУТ!
         });
 
         const options = {
@@ -43,7 +44,8 @@ app.post('/api/create-invoice', (req, res) => {
                     if (parsed.ok) {
                         res.json({ url: parsed.result });
                     } else {
-                        res.status(500).json({ error: 'Помилка Telegram' });
+                        // Показуємо точну помилку від Telegram
+                        res.status(500).json({ error: parsed.description || 'Помилка Telegram' });
                     }
                 } catch (e) {
                     res.status(500).json({ error: 'Помилка парсингу' });
