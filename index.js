@@ -6,7 +6,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const BOT_TOKEN = process.env.BOT_TOKEN;
+// ДОДАНО .trim() ЩОБ ПРИБРАТИ ВИПАДКОВІ ПРОБІЛИ
+const BOT_TOKEN = (process.env.BOT_TOKEN || '').trim();
 const PORT = process.env.PORT || 3000;
 
 app.post('/api/create-invoice', (req, res) => {
@@ -21,7 +22,7 @@ app.post('/api/create-invoice', (req, res) => {
             payload: `pay_${plan}_${Date.now()}`,
             provider_token: '', 
             currency: 'XTR',
-            prices: [{ label: 'XTR', amount: amount }] // ВИПРАВЛЕНО ТУТ!
+            prices: [{ label: 'XTR', amount: amount }]
         });
 
         const options = {
@@ -44,7 +45,6 @@ app.post('/api/create-invoice', (req, res) => {
                     if (parsed.ok) {
                         res.json({ url: parsed.result });
                     } else {
-                        // Показуємо точну помилку від Telegram
                         res.status(500).json({ error: parsed.description || 'Помилка Telegram' });
                     }
                 } catch (e) {
